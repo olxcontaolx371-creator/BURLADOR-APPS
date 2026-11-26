@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loopfy · burlado de APP</title>
+<meta name="description" content="Use seus links no TikTok, Temu, Kwai e outros apps até 500 vezes ao dia em um Android virtual dentro do Chrome. Sem instalar nada no seu celular.">
+<meta name="theme-color" content="#07070d">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0px; padding: 0px; background: rgb(5, 5, 10); }
+body { font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; padding: 18px 10px 40px; }
+
+.phone { --bg: #07070d; --card: #101019; --bd: #222238; --pink: #fe2c55; --cyan: #25f4ee; --green: #1fbf6b; width: 100%; max-width: 392px; margin: 0px auto; background: var(--bg); border: 1px solid rgb(38, 38, 60); border-radius: 26px; position: relative; color: rgb(255, 255, 255); font-size: 13px; line-height: 1.45; min-height: 660px; box-shadow: rgba(0, 0, 0, 0.55) 0px 24px 60px; text-align: left; }
+.phone * { box-sizing: border-box; }
+.phone p { margin: 0px 0px 8px; }
+
+.sb { display: flex; justify-content: space-between; padding: 7px 16px 3px; font-size: 10px; color: rgb(207, 207, 221); background: rgb(10, 10, 18); border-radius: 25px 25px 0 0; }
+.sbr { display: flex; gap: 4px; align-items: center; }
+.bar { display: flex; align-items: center; gap: 7px; padding: 6px 12px 9px; background: rgb(10, 10, 18); border-bottom: 1px solid var(--bd); font-size: 10.5px; color: rgb(185, 185, 204); }
+.bar svg { flex: 0 0 auto; }
+.bar b { color: rgb(255, 255, 255); font-weight: 500; }
+.ssl { margin-left: auto; display: flex; align-items: center; gap: 3px; font-size: 8.5px; color: rgb(126, 224, 165); background: rgba(31, 191, 107, 0.12); border: 1px solid rgba(31, 191, 107, 0.35); padding: 2px 6px; border-radius: 99px; white-space: nowrap; }
+
+.hd { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-bottom: 1px solid var(--bd); background: linear-gradient(rgb(11, 11, 20), rgb(7, 7, 13)); }
+.brand { display: flex; align-items: center; gap: 8px; }
+.logo { width: 27px; height: 27px; border-radius: 8px; background: linear-gradient(135deg,var(--pink),#7b2ff7); display: grid; place-items: center; }
+.brand span { font-weight: 700; font-size: 14.5px; letter-spacing: -0.3px; }
+.verif { width: 12px; height: 12px; border-radius: 50%; background: rgb(31, 191, 107); display: grid; place-items: center; flex: 0 0 auto; }
+.liv { display: flex; align-items: center; gap: 5px; font-size: 10px; color: rgb(207, 207, 221); background: rgb(20, 20, 32); border: 1px solid var(--bd); padding: 4px 8px; border-radius: 99px; }
+.pl { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: 1.6s ease 0s infinite normal none running pl; }
+
+@keyframes pl {
+  0% { box-shadow: rgba(31, 191, 107, 0.6) 0px 0px 0px 0px; }
+  70% { box-shadow: rgba(31, 191, 107, 0) 0px 0px 0px 6px; }
+  100% { box-shadow: rgba(31, 191, 107, 0) 0px 0px 0px 0px; }
+}
+
+.back { width: 26px; height: 26px; border-radius: 7px; background: rgb(21, 21, 31); border: 1px solid var(--bd); display: grid; place-items: center; cursor: pointer; }
+.sc { padding: 16px 14px 104px; display: none; }
+.sc.on { display: block; }
+.burlado { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: rgb(255, 255, 255); background: linear-gradient(135deg, rgba(254, 44, 85, 0.9), rgba(123, 47, 247, 0.9)); padding: 6px 12px; border-radius: 8px; margin-bottom: 10px; box-shadow: rgba(254, 44, 85, 0.28) 0px 6px 18px; }
+
+h1 { font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -0.6px; margin: 0px 0px 8px; color: rgb(255, 255, 255); }
+h1 em { font-style: normal; background: linear-gradient(135deg, #fe2c55, #25f4ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }
+h2 { font-size: 17px; line-height: 1.25; font-weight: 700; letter-spacing: -0.4px; margin: 0px 0px 9px; color: rgb(255, 255, 255); }
+
+.sub { color: rgb(180, 180, 200); font-size: 12px; margin: 0px 0px 12px; }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { font-size: 10px; color: rgb(207, 207, 221); background: rgb(20, 20, 32); border: 1px solid var(--bd); padding: 4px 8px; border-radius: 99px; }
+.chip svg { vertical-align: -2px; margin-right: 3px; }
+
+.promotag { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: rgb(255, 255, 255); background: linear-gradient(135deg, #fe2c55, #7b2ff7); padding: 4px 10px; border-radius: 99px; margin-bottom: 7px; box-shadow: rgba(254, 44, 85, 0.32) 0px 4px 14px; animation: 2.2s ease 0s infinite normal none running pulse; }
+@keyframes pulse { 50% { transform: scale(1.035); } }
+
+.btn { border: 0px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; padding: 11px; border-radius: 9px; background: linear-gradient(135deg,var(--pink),#d81b45); color: rgb(255, 255, 255); display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; box-shadow: rgba(254, 44, 85, 0.26) 0px 6px 18px; }
+.btn.gh { background: rgb(21, 21, 31); border: 1px solid var(--bd); color: rgb(230, 230, 240); box-shadow: none; font-weight: 500; }
+.btn:active { transform: scale(0.985); }
+
+.mini { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10px; color: rgb(141, 141, 164); margin-top: 7px; justify-content: center; }
+.mini b { color: rgb(214, 214, 228); font-weight: 500; }
+
+.kick { font-size: 9.5px; letter-spacing: 0.7px; text-transform: uppercase; color: rgb(125, 125, 150); margin: 16px 0px 5px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ap { background: rgb(16, 16, 25); border: 1px solid var(--bd); border-radius: 8px; padding: 8px 3px; text-align: center; font-size: 8.5px; color: rgb(201, 201, 218); line-height: 1.15; cursor: pointer; font-family: inherit; }
+.ap:hover { border-color: rgb(61, 61, 88); }
+.ap.on { border-color: var(--pink); background: rgba(254, 44, 85, 0.12); }
+.ap svg { display: block; margin: 0px auto 4px; }
+
+.appdesc { display: none; margin-top: 7px; background: rgb(13, 13, 22); border: 1px solid rgba(254, 44, 85, 0.35); border-radius: 99px; padding: 10px; font-size: 10.5px; color: rgb(201, 201, 218); line-height: 1.45; }
+.appdesc.on { display: block; border-radius: 9px; }
+.appdesc .go2 { margin-top: 8px; width: 100%; border: 0px; background: linear-gradient(135deg,var(--pink),#d81b45); color: rgb(255, 255, 255); font-family: inherit; font-weight: 600; font-size: 11px; padding: 8px; border-radius: 7px; cursor: pointer; }
+
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--bd); border-radius: 9px; overflow: hidden; background: rgb(11, 11, 19); margin: 12px 0px; }
+.strip div { padding: 9px 4px; text-align: center; border-right: 1px solid rgb(27, 27, 42); }
+.strip div:last-child { border: 0px; }
+.strip b { display: block; font-size: 14px; font-weight: 700; }
+.strip span { font-size: 8.5px; color: rgb(141, 141, 164); }
+
+.steprow { display: flex; gap: 7px; margin-bottom: 6px; font-size: 11px; color: rgb(176, 176, 196); }
+.n { width: 17px; height: 17px; border-radius: 5px; background: rgba(254, 44, 85, 0.16); color: rgb(255, 159, 178); display: grid; place-items: center; font-size: 9.5px; font-weight: 700; flex: 0 0 auto; }
+
+.plans { display: flex; flex-direction: column; gap: 7px; }
+.pcard { display: flex; align-items: center; gap: 9px; background: var(--card); border: 1px solid var(--bd); border-radius: 10px; padding: 10px; cursor: pointer; position: relative; }
+.pcard.sel { border-color: var(--pink); background: linear-gradient(90deg, rgba(254, 44, 85, 0.14), rgb(16, 16, 25) 60%); }
+.pcard .rad { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid rgb(61, 61, 88); flex: 0 0 auto; display: grid; place-items: center; }
+.pcard.sel .rad { border-color: var(--pink); background: var(--pink); }
+.pcard.sel .rad::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: rgb(255, 255, 255); }
+.pcard .l { flex: 1 1 0%; min-width: 0px; }
+.pcard .l b { display: block; font-size: 12px; font-weight: 600; color: rgb(255, 255, 255); }
+.pcard .l span { display: block; font-size: 9.5px; color: rgb(141, 141, 164); line-height: 1.35; }
+.pcard .l span.ok { color: rgb(126, 224, 165); }
+.pcard .l span.no { color: rgb(255, 159, 178); }
+.pcard .l span b { display: inline; font-size: 9.5px; }
+.pcard .pr { text-align: right; font-size: 13px; font-weight: 700; letter-spacing: -0.3px; white-space: nowrap; color: rgb(255, 255, 255); }
+.pcard .pr small { display: block; font-size: 8.5px; color: rgb(141, 141, 164); font-weight: 400; }
+.pcard .pr s { display: block; font-size: 8.5px; color: rgb(125, 125, 150); font-weight: 400; }
+.pop { position: absolute; top: -6px; right: 8px; font-size: 8px; font-weight: 700; background: var(--pink); padding: 2px 6px; border-radius: 99px; color: rgb(255, 255, 255); }
+
+.dots { display: flex; gap: 4px; justify-content: center; margin-bottom: 12px; }
+.dots i { width: 18px; height: 3px; border-radius: 9px; background: rgb(42, 42, 64); display: block; }
+.dots i.on { background: var(--pink); }
+
+label { display: block; font-size: 10.5px; color: rgb(169, 169, 189); margin: 0px 0px 4px; font-weight: 500; }
+.in { width: 100%; background: rgb(13, 13, 22); border: 1px solid var(--bd); border-radius: 8px; padding: 10px; color: rgb(255, 255, 255); font-family: inherit; font-size: 12.5px; margin-bottom: 10px; }
+.in:focus { outline: 0px; border-color: rgb(74, 74, 106); }
+.in.bad { border-color: rgb(226, 64, 92); background: rgb(26, 13, 18); }
+.hint { font-size: 9.5px; color: rgb(125, 125, 150); margin: -6px 0px 10px; }
+
+.box { background: rgb(13, 13, 22); border: 1px solid var(--bd); border-radius: 9px; padding: 10px; font-size: 10.5px; color: rgb(154, 154, 176); margin-bottom: 10px; }
+.box b { color: rgb(230, 230, 240); display: block; margin-bottom: 2px; font-size: 11px; }
+
+.warn { background: rgba(254, 44, 85, 0.09); border: 1px solid rgba(254, 44, 85, 0.42); border-radius: 9px; padding: 10px; font-size: 10.5px; color: rgb(255, 201, 211); margin-bottom: 12px; line-height: 1.45; }
+.warn b { display: block; color: rgb(255, 255, 255); font-size: 11px; margin-bottom: 2px; }
+
+.info { background: rgb(13, 13, 22); border-left: 3px solid var(--pink); border-radius: 9px; padding: 11px; font-size: 10.5px; color: rgb(176, 176, 196); margin: 0px 0px 12px; line-height: 1.5; }
+.info p { margin: 0px 0px 7px; }
+.info p:last-child { margin: 0px; }
+.info .ban { color: rgb(255, 201, 211); background: rgba(254, 44, 85, 0.1); border-radius: 6px; padding: 7px; display: block; margin-top: 8px; }
+
+.qa { background: rgb(13, 13, 22); border: 1px solid var(--bd); border-radius: 9px; padding: 11px; font-size: 10.5px; color: rgb(176, 176, 196); margin-bottom: 12px; line-height: 1.5; }
+.qa b { display: block; color: rgb(255, 255, 255); font-size: 11px; margin-bottom: 4px; }
+.qa .no { color: rgb(126, 224, 165); font-weight: 700; font-size: 11.5px; }
+
+.aviso { background: rgba(255, 196, 0, 0.06); border: 1px solid rgba(255, 196, 0, 0.38); border-radius: 10px; padding: 11px; font-size: 10.5px; color: rgb(222, 214, 194); line-height: 1.5; margin-bottom: 12px; }
+.aviso .avh { font-weight: 700; color: rgb(255, 215, 106); font-size: 12px; margin-bottom: 7px; letter-spacing: 0.4px; }
+.aviso p { margin: 0px 0px 8px; }
+.aviso p:last-child { margin: 0px; }
+.aviso .ok { color: rgb(126, 224, 165); font-weight: 600; }
+
+.qr { width: 126px; height: 126px; background: rgb(255, 255, 255); border-radius: 9px; padding: 6px; display: grid; grid-template-columns: repeat(25, 1fr); grid-template-rows: repeat(25, 1fr); margin: 0px auto 6px; }
+.qr i { background: rgb(255, 255, 255); }
+.qr i.b { background: rgb(11, 11, 19); }
+.qr canvas, .qr img { display: block; width: 100% !important; height: 100% !important; }
+
+.pixr { display: flex; gap: 6px; margin-bottom: 4px; }
+.pixr input { flex: 1 1 0%; min-width: 0px; background: rgb(10, 10, 18); border: 1px solid var(--bd); border-radius: 8px; padding: 9px; color: rgb(207, 207, 221); font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; }
+.pixr button { padding: 0px 12px; font-size: 11px; border-radius: 8px; border: 1px solid var(--bd); background: rgb(21, 21, 31); color: rgb(255, 255, 255); font-family: inherit; font-weight: 600; cursor: pointer; }
+
+.cp { font-size: 10px; color: var(--green); height: 13px; text-align: center; }
+.ln { display: flex; justify-content: space-between; font-size: 11px; padding: 6px 0px; border-bottom: 1px solid rgb(27, 27, 42); color: rgb(169, 169, 189); }
+.ln b { color: rgb(255, 255, 255); }
+.ln.t { border: 0px; font-size: 12.5px; padding-top: 8px; }
+.ln.t b { color: var(--cyan); font-size: 14px; }
+
+.tmr { font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: rgb(255, 179, 193); background: rgb(26, 13, 20); border: 1px solid rgba(254, 44, 85, 0.4); padding: 3px 8px; border-radius: 6px; }
+.ldr { width: 34px; height: 34px; border-width: 3px; border-style: solid; border-right-color: rgb(36, 36, 58); border-bottom-color: rgb(36, 36, 58); border-left-color: rgb(36, 36, 58); border-top-color: var(--pink); border-radius: 50%; margin: 0px auto 12px; animation: 0.8s linear 0s infinite normal none running sp; }
+
+@keyframes sp {
+  100% { transform: rotate(360deg); }
+}
+
+.ck { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: rgb(141, 141, 164); padding: 6px 0px; }
+.ck.done { color: rgb(230, 230, 240); }
+.ckv { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid rgb(51, 51, 77); display: grid; place-items: center; flex: 0 0 auto; }
+.ck.done .ckv { background: var(--green); border-color: var(--green); }
+
+.bigck { width: 62px; height: 62px; border-radius: 50%; background: rgba(31, 191, 107, 0.14); border: 2px solid var(--green); display: grid; place-items: center; margin: 0px auto 12px; }
+.rev { background: var(--card); border: 1px solid var(--bd); border-radius: 9px; padding: 9px; margin-bottom: 6px; }
+.who { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+.av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-weight: 700; color: rgb(255, 255, 255); }
+.who p { margin: 0px; font-size: 10.5px; font-weight: 600; line-height: 1.2; color: rgb(255, 255, 255); }
+.who small { font-size: 8.5px; color: rgb(141, 141, 164); }
+.st { display: flex; gap: 1px; margin-bottom: 4px; }
+.rev p.tx { margin: 0px; font-size: 10.5px; color: rgb(176, 176, 196); }
+
+.q { width: 100%; text-align: left; background: rgb(16, 16, 25); border-top: 0px; border-right: 0px; border-left: 0px; border-bottom: 1px solid var(--bd); color: rgb(232, 232, 242); font-family: inherit; font-size: 11px; padding: 10px; display: flex; justify-content: space-between; gap: 8px; cursor: pointer; }
+.q:last-of-type { border-bottom: 0px; }
+.a { display: none; padding: 0px 10px 10px; font-size: 10.5px; color: rgb(154, 154, 176); border-bottom: 1px solid var(--bd); background: rgb(16, 16, 25); }
+.a.on { display: block; }
+.faq { border: 1px solid var(--bd); border-radius: 9px; overflow: hidden; }
+
+.ft { font-size: 9.5px; color: rgb(125, 125, 150); line-height: 1.6; padding: 12px 0px 0px; border-top: 1px solid var(--bd); margin-top: 14px; }
+.ft b { color: rgb(201, 201, 216); display: block; font-size: 10.5px; }
+
+.dock { position: sticky; bottom: 0px; z-index: 9; padding: 9px 12px 12px; background: linear-gradient(rgba(7, 7, 13, 0.7), rgb(7, 7, 13) 45%); border-top: 1px solid var(--bd); display: none; border-radius: 0 0 25px 25px; backdrop-filter: blur(6px); }
+.dock.on { display: block; }
+.dock .sub2 { font-size: 9.5px; color: rgb(141, 141, 164); text-align: center; margin-top: 6px; }
+
+.tr3 { display: flex; gap: 6px; margin-top: 10px; }
+.tr3 div { flex: 1 1 0%; background: rgb(13, 13, 22); border: 1px solid var(--bd); border-radius: 8px; padding: 7px; text-align: center; font-size: 8.5px; color: rgb(141, 141, 164); line-height: 1.25; }
+.tr3 b { display: block; color: rgb(214, 214, 228); font-size: 9px; margin-bottom: 1px; }
+
+.apptag { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: rgb(255, 255, 255); padding: 5px 10px; border-radius: 7px; margin-bottom: 10px; }
+.seals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 9px 0px 2px; }
+.seals div { background: rgb(11, 11, 19); border: 1px solid var(--bd); border-radius: 7px; padding: 6px 3px; text-align: center; font-size: 7.5px; color: rgb(141, 141, 164); line-height: 1.2; }
+.seals svg { display: block; margin: 0px auto 3px; }
+
+.sec { display: flex; align-items: center; gap: 7px; background: rgba(31, 191, 107, 0.07); border: 1px solid rgba(31, 191, 107, 0.32); border-radius: 9px; padding: 9px 10px; font-size: 9.5px; color: rgb(169, 232, 196); margin-bottom: 10px; line-height: 1.35; }
+.sec svg { flex: 0 0 auto; }
+.sec b { color: rgb(214, 247, 228); display: block; font-size: 10.5px; margin-bottom: 1px; }
+
+.naoid { display: none; background: rgba(254, 44, 85, 0.12); border: 1px solid rgba(254, 44, 85, 0.55); border-radius: 9px; padding: 10px; font-size: 10.5px; color: rgb(255, 201, 211); margin-bottom: 10px; line-height: 1.45; }
+.naoid.on { display: block; animation: 0.45s ease 0s 1 normal none running sh; }
+.naoid b { display: block; color: rgb(255, 255, 255); font-size: 11.5px; margin-bottom: 2px; }
+
+@keyframes sh {
+  0%, 100% { transform: translateX(0px); }
+  20% { transform: translateX(-4px); }
+  60% { transform: translateX(4px); }
+}
+
+.verline { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 9px; color: rgb(141, 141, 164); margin-bottom: 7px; flex-wrap: wrap; text-align: center; }
+.verline b { color: rgb(185, 185, 204); font-weight: 500; }
+
+.expired { display: none; margin-top: 8px; font-size: 10px; color: rgb(255, 179, 193); background: rgb(26, 13, 20); border: 1px dashed rgba(254, 44, 85, 0.45); border-radius: 8px; padding: 8px; text-align: center; }
+.expired.on { display: block; }
+.expired button { margin-top: 6px; width: 100%; border: 0px; background: rgb(31, 31, 48); color: rgb(255, 255, 255); font-family: inherit; font-weight: 600; font-size: 10.5px; padding: 7px; border-radius: 6px; cursor: pointer; }
+
+.toasts { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 340px; z-index: 99; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.toast { background: rgb(20, 20, 32); border: 1px solid rgb(42, 42, 64); border-radius: 9px; padding: 8px 10px; font-size: 10.5px; color: rgb(216, 216, 230); display: flex; gap: 8px; align-items: center; box-shadow: rgba(0, 0, 0, 0.5) 0px 10px 24px; opacity: 0; transform: translateY(-8px); transition: all 0.35s; }
+.toast.on { opacity: 1; transform: none; }
+.toast .tk { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; background: rgba(31, 191, 107, 0.15); }
+</style>
+</head>
+<body>
+
+<div class="toasts" id="toasts"></div>
+
+<div class="phone" id="phone">
+  <div class="sb"><span>9:41</span><div class="sbr"><span>4G</span><span>78%</span></div></div>
+  <div class="bar">
+    <svg width="9" height="9" viewBox="0 0 24 24" fill="#1fbf6b"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm0 2a3 3 0 0 1 3 3v3H9V6a3 3 0 0 1 3-3z"></path></svg>
+    <span>loopfy.com.br/<b id="path">planos</b></span>
+    <span class="ssl"><svg width="7" height="7" viewBox="0 0 24 24" fill="#1fbf6b"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5z"></path></svg>SSL 256</span>
+  </div>
+
+  <div class="hd">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="back" id="bk" style="display:none"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M15 18l-6-6 6-6"></path></svg></div>
+      <div class="brand"><div class="logo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M17 2l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></div><span>Loopfy</span><span class="verif" title="Site verificado"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"></path></svg></span></div>
+    </div>
+    <div class="liv"><i class="pl"></i><b id="onl" style="font-weight:600">1.329</b></div>
+  </div>
+
+  <div class="sc on" id="s0">
+    <div class="burlado">BURLADO DE APP</div>
+    <h1>Seus links rodando <em>20x ao dia</em> sem instalar nada.</h1>
+
+    <div class="info">
+      <p>Você vai selecionar um plano e vai baixar o TikTok em um <b style="color:#fff">Android virtual</b>.</p>
+      <p>Lembrando: você <b style="color:#fff">não vai fazer download de nada</b> — apenas vai estar utilizando páginas de download dentro do Chrome, sem detectar que está usando o mesmo aparelho várias vezes.</p>
+      <span class="ban">Lembrando: o plano de até 145 vezes pode causar ban? <b style="color:#fff">Sim, pode causar ban</b> se usar mais de 100 vezes. Já deixamos avisado. Para usar até 60 vezes ao dia, sem erro.</span>
+    </div>
+
+    <div class="qa">
+      <b>Você vai poder usar somente o APP TikTok?</b>
+      <span class="no">Não ✅</span><br>
+      Todos os aplicativos como Temu, Kwai, TikTok e diversos outros você vai estar conseguindo utilizar.
+    </div>
+
+    <div class="chips">
+      <span class="chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="3"><path d="M20 6L9 17l-5-5"></path></svg>acesso imediato</span>
+      <span class="chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="3"><path d="M20 6L9 17l-5-5"></path></svg>100% em nuvem</span>
+      <span class="chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="3"><path d="M20 6L9 17l-5-5"></path></svg>7 dias de garantia</span>
+    </div>
+
+    <div class="promotag">🔥 Super promoção só hoje</div>
+    <button class="btn" id="s0Btn">Ver planos a partir de R$ 14,99
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+    </button>
+    <div class="mini"><span><b>Pix</b> aprovado</span><span><b>+4.900</b> pagaram este mês</span></div>
+
+    <div class="seals">
+      <div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ee0a5" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5z"></path></svg>site<br>verificado</div>
+      <div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ee0a5" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>SSL<br>256 bits</div>
+      <div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ee0a5" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg>garantia<br>7 dias</div>
+      <div><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7ee0a5" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 9h10M7 13h6"></path></svg>CNPJ<br>ativo</div>
+    </div>
+
+    <div class="kick">funciona em 15 apps · toque para ver</div>
+    <div class="g4">
+      <div class="ap" data-app="TikTok"><svg width="15" height="15" viewBox="0 0 24 24" fill="#25f4ee"><path d="M16.6 5.8a5 5 0 0 1-3.1-2.6v8.9a4.6 4.6 0 1 1-4.6-4.6c.3 0 .6 0 .9.1v2.5a2.1 2.1 0 1 0 1.5 2V1h2.3a5 5 0 0 0 3 3.4z"></path></svg>TikTok</div>
+      <div class="ap" data-app="Temu"><svg width="15" height="15" viewBox="0 0 24 24" fill="#ff7a00"><path d="M12 2l3 3h-6zM3 7h18v3H3zM5 12h14l-1.5 9h-11z"></path></svg>Temu</div>
+      <div class="ap" data-app="Kwai"><svg width="15" height="15" viewBox="0 0 24 24" fill="#ff7a00"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="1.6"></path></svg>Kwai</div>
+      <div class="ap" data-app="Reels"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg>Reels</div>
+      <div class="ap" data-app="Shorts"><svg width="15" height="15" viewBox="0 0 24 24" fill="#ff0000"><path d="M22 12l-9 6V6z"></path><rect x="2" y="6" width="8" height="12" rx="2"></rect></svg>Shorts</div>
+      <div class="ap" data-app="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="#1877f2"><path d="M14 9h4V5h-4c-2.8 0-5 2.2-5 5v2H6v4h3v8h4v-8h4l1-4h-5V10c0-.6.4-1 1-1z"></path></svg>Facebook</div>
+      <div class="ap" data-app="Pinterest"><svg width="15" height="15" viewBox="0 0 24 24" fill="#e60023"><circle cx="12" cy="12" r="9"></circle></svg>Pinterest</div>
+      <div class="ap" data-app="Likee"><svg width="15" height="15" viewBox="0 0 24 24" fill="#ff0050"><circle cx="12" cy="12" r="9"></circle></svg>Likee</div>
+      <div class="ap" data-app="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="#111"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="1.6"></path></svg>X</div>
+      <div class="ap" data-app="Threads"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M12 3c4 0 7 3 7 7 0 3-2 4-2 6 0 1 .5 1.5.5 2.5 0 1.5-1.5 2.5-3.5 2.5-1 0-2-.5-2-1.5V3z"></path></svg>Threads</div>
+      <div class="ap" data-app="Snap"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fffc00" stroke="#000" stroke-width="1"><path d="M12 3c3 0 4.5 2 4.5 5v2c1 .5 2 .8 2 1.5 0 .8-1 1-2 1.2.3 1.8 1.5 3 2.5 3.5-1 1.5-2.5 2.3-4 2.3-.5 1-1.5 1.5-3 1.5s-2.5-.5-3-1.5c-1.5 0-3-.8-4-2.3 1-.5 2.2-1.7 2.5-3.5-1-.2-2-.4-2-1.2 0-.7 1-1 2-1.5V8c0-3 1.5-5 4.5-5z"></path></svg>Snap</div>
+      <div class="ap" data-app="Triller"><svg width="15" height="15" viewBox="0 0 24 24" fill="#1da1f2"><circle cx="12" cy="12" r="9"></circle></svg>Triller</div>
+      <div class="ap" data-app="Status"><svg width="15" height="15" viewBox="0 0 24 24" fill="#25d366"><circle cx="12" cy="12" r="9"></circle></svg>Status</div>
+      <div class="ap" data-app="Reddit"><svg width="15" height="15" viewBox="0 0 24 24" fill="#ff4500"><circle cx="12" cy="12" r="9"></circle></svg>Reddit</div>
+      <div class="ap" data-app="CapCut"><svg width="15" height="15" viewBox="0 0 24 24" fill="#00f2ea"><rect x="4" y="4" width="16" height="16" rx="4"></rect></svg>CapCut</div>
+    </div>
+
+    <div class="appdesc" id="appDesc">
+      <span id="appTxt"></span>
+      <button class="go2" id="appGo">Ver planos</button>
+    </div>
+
+    <div class="strip">
+      <div><b id="m1">284.963</b><span>usos hoje</span></div>
+      <div><b style="color:var(--green)">98,3%</b><span>sem banimento</span></div>
+      <div><b>R$ 0,74</b><span>por uso</span></div>
+    </div>
+
+    <div class="kick">como funciona</div>
+    <div class="steprow"><div class="n">1</div><div>Escolha o aplicativo e o plano com o número de usos por dia</div></div>
+    <div class="steprow"><div class="n">2</div><div>Pague no Pix e o acesso libera na hora</div></div>
+    <div class="steprow"><div class="n">3</div><div>Abra a página segura e use o app no Android virtual</div></div>
+
+    <div class="kick">quem já usa</div>
+    <div class="rev">
+      <div class="who"><div class="av" style="background:#7b2ff7">JM</div><div><p>Juliana M.</p><small>verificado · há 2 dias</small></div></div>
+      <div class="st"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg></div>
+      <p class="tx">"Fiz os 20 usos no meu link em uma manhã e o vídeo decolou. Zero aviso do TikTok."</p>
+    </div>
+    <div class="rev">
+      <div class="who"><div class="av" style="background:#fe2c55">RL</div><div><p>Rafael L.</p><small>verificado · há 4 dias</small></div></div>
+      <div class="st"><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg><svg width="9" height="9" viewBox="0 0 24 24" fill="#f5b301"><path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3 2 9.4l7-.9z"></path></svg></div>
+      <p class="tx">"O aparelho virtual resolveu. Antes eu tomava sombra só de repetir o mesmo link."</p>
+    </div>
+
+    <div class="kick">dúvidas</div>
+    <div class="faq">
+      <button class="q">Preciso dar a senha?<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8d8da4" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <div class="a">Sim, login e senha são obrigatórios — é com eles que você entra na página segura. O WhatsApp é opcional.</div>
+      <button class="q">Vou instalar alguma coisa no meu celular?<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8d8da4" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <div class="a">Não. Tudo roda dentro do Chrome, salvo em nuvem. Seu aparelho nunca é marcado como repetido.</div>
+      <button class="q">Qual plano não toma ban?<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8d8da4" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <div class="a">Até 60 vezes ao dia o risco é praticamente nulo. Acima de 100 o próprio app já marca padrão e pode banir — avisamos antes de você comprar.</div>
+      <button class="q">Funciona em quais tarefas?<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8d8da4" stroke-width="2.5"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <div class="a">Chute ao gol e todas as tarefas disponíveis em novembro e dezembro de 2026.</div>
+    </div>
+
+    <div class="tr3">
+      <div><b>7 dias</b>garantia total</div>
+      <div><b>Pix</b>libera em 60s</div>
+      <div><b>1 clique</b>cancele quando quiser</div>
+    </div>
+
+    <div class="ft"><b>Loopfy Tecnologia LTDA</b>CNPJ 51.884.207/0001-43 · Av. Paulista, 1374 — São Paulo/SP<br>Termos · Privacidade · Reembolso · suporte@loopfy.com.br<br>Pagamentos processados por BRASIL PAY COMMERCE LTDA<br><span style="color:#5c5c78">Não afiliada ao TikTok, Meta ou Google.</span></div>
+  </div>
+
+  <div class="sc" id="s1">
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <h2>Bem vindo(a)</h2>
+    <div class="info">
+      <p>Escolha um plano e comece já. Aqui você vai poder usar seu link do TikTok: basta apenas você copiar o link do TikTok em sua conta principal, comprar um plano ativo e você vai ter acesso a uma página 100% segura para instalar o TikTok dentro dela mesma.</p>
+      <p>Você vai instalar dentro do seu celular principal? <b style="color:#7ee0a5">Não ✅</b> — vai ficar tudo salvo em uma nuvem, para não detectar que você está usando o mesmo aparelho.</p>
+      <p>Funciona na tarefa chute ao gol e em todas as tarefas que estão disponíveis em novembro e dezembro de 2026 🔥✅</p>
+    </div>
+
+    <div class="plans" id="plans">
+      <div class="pcard sel" data-p="TikTok Semanal · 20x/dia" data-t="R$ 14,99">
+        <div class="pop">SUPER PROMOÇÃO SÓ HOJE 🔥</div>
+        <div class="rad"></div><div class="l"><b>Semanal</b><span>você vai poder utilizar 20 vezes o seu mesmo link do tiktok ou qualquer outro APP que você escolher.</span></div><div class="pr">R$ 14,99<small>/semana</small><s>R$ 29,90</s></div>
+      </div>
+      <div class="pcard" data-p="TikTok Start · 45x/dia" data-t="R$ 21,00">
+        <div class="pop">PROMOÇÃO</div>
+        <div class="rad"></div><div class="l"><b>Start</b><span>45 vezes ao dia · promoção</span></div><div class="pr">R$ 21<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="TikTok Prático · 52x/dia" data-t="R$ 36,00">
+        <div class="rad"></div><div class="l"><b>Prático</b><span>52 vezes ao dia</span></div><div class="pr">R$ 36<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="TikTok Turbo · 75x/dia" data-t="R$ 50,00">
+        <div class="rad"></div><div class="l"><b>Turbo</b><span>75 vezes ao dia · risco de banimento? <b class="ok">Não ✅</b></span></div><div class="pr">R$ 50<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="TikTok Pro · 90x/dia" data-t="R$ 70,00">
+        <div class="rad"></div><div class="l"><b>Pro</b><span>90 vezes ao dia · risco de banimento da plataforma? <b class="ok">Não ✅</b></span></div><div class="pr">R$ 70<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="TikTok Escala · 145x/dia" data-t="R$ 90,00">
+        <div class="pop">PROMOÇÃO 🔥</div>
+        <div class="rad"></div><div class="l"><b>Escala</b><span>145 vezes ao dia · pode causar banimento? <b class="no">Sim, pode causar</b> se utilizar as 145 vezes ao dia seu link do tiktok ou qualquer atividade dentro dele.</span></div><div class="pr">R$ 90<small>/mês</small></div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-top:10px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+      <div><b>Compra protegida</b>Garantia de 7 dias e reembolso integral conforme o CDC.</div>
+    </div>
+
+    <div class="box" style="margin-top:10px;margin-bottom:0">
+      <b>Como você começa</b>
+      Basta apenas você escolher uma opção, escolher um plano profissional, comprar, e você vai ter acesso ao Android virtual — tudo em segundo plano.
+    </div>
+  </div>
+
+  <div class="sc" id="s6">
+    <div class="apptag" style="background:linear-gradient(135deg,#ff7a00,#ff4d00)">Temu</div>
+    <h2>Planos Temu</h2>
+    <div class="info">
+      <p>Aqui você vai poder usar seus links de indicação do Temu no Android virtual, sem instalar nada no seu aparelho principal.</p>
+      <p>Os planos do Temu são maiores e aguentam <b style="color:#fff">até 500 vezes ao dia</b> — porque as tarefas de indicação e cupom rodam em volume muito maior que no TikTok.</p>
+      <span class="ban">Risco de banimento? <b style="color:#fff">Não</b> até 350 vezes ao dia. Acima disso o Temu já marca padrão e <b style="color:#fff">pode causar ban</b> — avisado antes de você comprar.</span>
+    </div>
+
+    <div class="plans">
+      <div class="pcard sel" data-p="Temu Semanal · 70x/dia" data-t="R$ 14,99">
+        <div class="pop">SUPER PROMOÇÃO SÓ HOJE 🔥</div>
+        <div class="rad"></div><div class="l"><b>Semanal</b><span>70 vezes ao dia · seus links de indicação rodando sem marcar o aparelho.</span></div><div class="pr">R$ 14,99<small>/semana</small><s>R$ 29,90</s></div>
+      </div>
+      <div class="pcard" data-p="Temu Start · 150x/dia" data-t="R$ 34,00">
+        <div class="pop">PROMOÇÃO</div>
+        <div class="rad"></div><div class="l"><b>Start</b><span>150 vezes ao dia · promoção</span></div><div class="pr">R$ 34<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Temu Prático · 250x/dia" data-t="R$ 58,00">
+        <div class="rad"></div><div class="l"><b>Prático</b><span>250 vezes ao dia · risco de banimento? <b class="ok">Não ✅</b></span></div><div class="pr">R$ 58<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Temu Turbo · 350x/dia" data-t="R$ 79,00">
+        <div class="rad"></div><div class="l"><b>Turbo</b><span>350 vezes ao dia · risco de banimento da plataforma? <b class="ok">Não ✅</b></span></div><div class="pr">R$ 79<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Temu Pro · 420x/dia" data-t="R$ 105,00">
+        <div class="rad"></div><div class="l"><b>Pro</b><span>420 vezes ao dia · já entra em volume alto</span></div><div class="pr">R$ 105<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Temu Escala · 500x/dia" data-t="R$ 129,00">
+        <div class="pop">PROMOÇÃO 🔥</div>
+        <div class="rad"></div><div class="l"><b>Escala</b><span>500 vezes ao dia · pode causar banimento? <b class="no">Sim, pode causar</b> se utilizar as 500 vezes ao dia no mesmo link.</span></div><div class="pr">R$ 129<small>/mês</small></div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-top:10px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+      <div><b>Compra protegida</b>Garantia de 7 dias e reembolso integral conforme o CDC.</div>
+    </div>
+
+    <div class="box" style="margin-top:10px;margin-bottom:0">
+      <b>Como você começa</b>
+      Escolha o plano, pague no Pix e você recebe a página segura para fazer login e adicionar seu aparelho disponível.
+    </div>
+  </div>
+
+  <div class="sc" id="s7">
+    <div class="apptag" style="background:linear-gradient(135deg,#ff9500,#ff5e00)">Kwai</div>
+    <h2>Planos Kwai</h2>
+    <div class="info">
+      <p>Aqui você vai poder usar seus links de convite do Kwai no Android virtual, tudo em nuvem e sem instalar no seu celular principal.</p>
+      <p>Os planos do Kwai aguentam <b style="color:#fff">até 500 vezes ao dia</b> — o Kwai libera muito mais tarefas de convite por dia que o TikTok.</p>
+      <span class="ban">Risco de banimento? <b style="color:#fff">Não</b> até 320 vezes ao dia. Acima disso o Kwai já marca padrão e <b style="color:#fff">pode causar ban</b> — avisado antes de você comprar.</span>
+    </div>
+
+    <div class="plans">
+      <div class="pcard sel" data-p="Kwai Semanal · 60x/dia" data-t="R$ 14,99">
+        <div class="pop">SUPER PROMOÇÃO SÓ HOJE 🔥</div>
+        <div class="rad"></div><div class="l"><b>Semanal</b><span>60 vezes ao dia · seus links de convite sem marcar o aparelho.</span></div><div class="pr">R$ 14,99<small>/semana</small><s>R$ 29,90</s></div>
+      </div>
+      <div class="pcard" data-p="Kwai Start · 130x/dia" data-t="R$ 29,00">
+        <div class="pop">PROMOÇÃO</div>
+        <div class="rad"></div><div class="l"><b>Start</b><span>130 vezes ao dia · promoção</span></div><div class="pr">R$ 29<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Kwai Prático · 220x/dia" data-t="R$ 52,00">
+        <div class="rad"></div><div class="l"><b>Prático</b><span>220 vezes ao dia · risco de banimento? <b class="ok">Não ✅</b></span></div><div class="pr">R$ 52<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Kwai Turbo · 320x/dia" data-t="R$ 72,00">
+        <div class="rad"></div><div class="l"><b>Turbo</b><span>320 vezes ao dia · risco de banimento da plataforma? <b class="ok">Não ✅</b></span></div><div class="pr">R$ 72<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Kwai Pro · 400x/dia" data-t="R$ 98,00">
+        <div class="rad"></div><div class="l"><b>Pro</b><span>400 vezes ao dia · já entra em volume alto</span></div><div class="pr">R$ 98<small>/mês</small></div>
+      </div>
+      <div class="pcard" data-p="Kwai Escala · 500x/dia" data-t="R$ 119,00">
+        <div class="pop">PROMOÇÃO 🔥</div>
+        <div class="rad"></div><div class="l"><b>Escala</b><span>500 vezes ao dia · pode causar banimento? <b class="no">Sim, pode causar</b> se utilizar as 500 vezes ao dia no mesmo link.</span></div><div class="pr">R$ 119<small>/mês</small></div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-top:10px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+      <div><b>Compra protegida</b>Garantia de 7 dias e reembolso integral conforme o CDC.</div>
+    </div>
+
+    <div class="box" style="margin-top:10px;margin-bottom:0">
+      <b>Como você começa</b>
+      Escolha o plano, pague no Pix e você recebe a página segura para fazer login e adicionar seu aparelho disponível.
+    </div>
+  </div>
+
+  <div class="sc" id="s2">
+    <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <h2>Criar meu acesso</h2>
+
+    <div class="warn">
+      <b>Atenção: não esqueça o seu login.</b>
+      Se você esquecer, não conseguirá alterar a senha depois. Anote antes de continuar.
+    </div>
+
+    <label>Login</label>
+    <input class="in" id="f_user" placeholder="seu login" autocomplete="off">
+
+    <label>Senha</label>
+    <div style="position:relative">
+      <input class="in" id="f_senha" type="password" placeholder="sua senha" style="padding-right:52px">
+      <span style="position:absolute;right:10px;top:9px;font-size:9.5px;color:#8d8da4;cursor:pointer" id="olho">ver</span>
+    </div>
+    <div class="hint">Criptografada no dispositivo · nunca aparece no painel</div>
+
+    <label>WhatsApp (opcional)</label>
+    <input class="in" id="f_zap" placeholder="(11) 9....." autocomplete="off">
+    <div class="hint">Se quiser, coloque — é só para o suporte te achar mais rápido.</div>
+
+    <div class="sec" style="margin-bottom:0">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5z"></path><path d="M9 12l2 2 4-4"></path></svg>
+      <div><b>Seus dados ficam só com você</b>Login e senha são usados apenas no seu Android virtual. Nada é compartilhado.</div>
+    </div>
+  </div>
+
+  <div class="sc" id="s3">
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <h2>Confirmar pedido</h2>
+
+    <div class="info">
+      <p><b style="color:#fff">Pagamento confirmado em até 60 segundos</b> ❗️lembrando❗️</p>
+      <p>Logo a confirmação do pagamento você receberá uma página para você fazer login — você vai entrar com sua conta Google ou login e senha, vai adicionar um aparelho disponível e vai copiar seu link no TikTok principal.</p>
+      <p>Logo após isso, entre no Chrome no celular virtual, copie o link e baixe o TikTok pelo link que você copiou pelo celular principal. Vai contabilizar normalmente, sem detectar que você utilizou o mesmo aparelho.</p>
+      <p>Vai poder usar todas as tarefas que estão disponíveis no momento.</p>
+    </div>
+
+    <div style="background:#101019;border:1px solid var(--bd);border-radius:9px;padding:10px">
+      <div class="ln"><span>Pedido</span><b id="ordId">-</b></div>
+      <div class="ln"><span>Plano</span><b id="pNome">TikTok Semanal · 20x/dia</b></div>
+      <div class="ln"><span>Login</span><b id="pUser">-</b></div>
+      <div class="ln t"><span>Total hoje</span><b id="pTot">R$ 14,99</b></div>
+    </div>
+
+    <div class="box" style="margin-top:10px;margin-bottom:0;border-color:rgba(31,191,107,.35);background:rgba(31,191,107,.07)">
+      <b style="color:#bdf5d4">Ambiente seguro</b>
+      Pix processado por BRASIL PAY COMMERCE LTDA · CNPJ da Loopfy 51.884.207/0001-43 · conexão SSL 256 bits · sem armazenamento de cartão.
+    </div>
+  </div>
+
+  <div class="sc" id="s4" style="text-align:center;padding-top:52px">
+    <div class="ldr"></div>
+    <h2 style="font-size:15px">Carregando</h2>
+    <p class="sub" style="font-size:11px">Estamos preparando sua chave Pix.<br>Não feche esta página.</p>
+    <div style="max-width:200px;margin:16px auto 0;height:3px;background:#1c1c2c;border-radius:9px;overflow:hidden">
+      <div id="loadBar" style="height:100%;width:0;background:linear-gradient(90deg,var(--pink),#7b2ff7);border-radius:9px;transition:width 0.2s"></div>
+    </div>
+    <div class="sec" style="max-width:230px;margin:18px auto 0;text-align:left">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+      <div><b>Conexão criptografada</b>Ambiente verificado e monitorado.</div>
+    </div>
+  </div>
+
+  <div class="sc" id="s8">
+    <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+
+    <div class="naoid" id="naoid">
+      <b>Não foi possível confirmar o pagamento</b>
+      Pagamento confirmado automaticamente logo após ser concluído.
+    </div>
+
+    <div class="aviso">
+      <div class="avh">❗️Aviso❗️</div>
+      <p>Este é um burlador de aplicativo, funciona em diversos apps. Basta apenas escolher um plano, confirmar o pagamento e entrar na página secundária que vai liberar o link logo após pagamento.</p>
+      <p>Logo que fizer o pagamento você receberá um link de acesso para acessar o Android virtual. Logo após isso você vai poder instalar TikTok, Temu e qualquer outros apps para fazer o burlamento. O TikTok basta apenas você copiar seu link na sua conta principal e colar no site secundário no celular virtual e baixar pelo link do seu TikTok.</p>
+      <p>Este site foi criado no dia <b style="color:#fff">09/11/2026</b>, está ativo <span class="ok">✅</span></p>
+      <p>Este site pode cair a qualquer momento ou hora, então utilize o mais rápido possível.</p>
+      <p>Este é um dos únicos sites que não detecta que algum APP foi burlado, porque esconde o IP do celular principal e todas as conexões que estão pegando agora no seu celular principal.</p>
+    </div>
+
+    <h2 style="font-size:14px">Pague com Pix</h2>
+
+    <div class="verline">
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="#7ee0a5"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5z"></path></svg>
+      chave oficial · <b>BRASIL PAY COMMERCE LTDA</b> · Pix Banco Central
+    </div>
+
+    <div class="qr" id="qr"></div>
+    <div style="text-align:center;font-size:9.5px;color:#8d8da4;margin-bottom:10px">escaneie no app do banco ou copie a chave abaixo</div>
+    <div class="pixr">
+      <input id="pix" readonly value="00020126870014br.gov.bcb.pix2565qrcode.fyhub.com.br/qr/v3/at/79ff927b-6502-4dc7-b67b-b33a366946365204000053039865802BR5924BRASIL_PAY_COMMERCE_LTDA6009SAO_PAULO62070503***6304E5B7">
+      <button id="btnCopy">Copiar</button>
+    </div>
+    <div class="cp" id="cp"></div>
+
+    <div style="background:#101019;border:1px solid var(--bd);border-radius:9px;padding:10px;margin-top:6px">
+      <div class="ln"><span>Pedido</span><b id="ordId2">-</b></div>
+      <div class="ln"><span>Plano</span><b id="pNome2">TikTok Semanal · 20x/dia</b></div>
+      <div class="ln"><span>Login</span><b id="pUser2">-</b></div>
+      <div class="ln t"><span>Total</span><b id="pTot2">R$ 14,99</b></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#8d8da4;margin-top:8px">
+      <span>Expira em</span><span class="tmr" id="tm2">15:00</span>
+    </div>
+
+    <div class="expired" id="expired">
+      Este Pix expirou.
+      <button id="regen">Gerar novo Pix</button>
+    </div>
+
+    <div class="sec" style="margin-top:10px;margin-bottom:0">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V5z"></path><path d="M9 12l2 2 4-4"></path></svg>
+      <div><b>Compra 100% protegida</b>Se o acesso não liberar, devolvemos o valor integral em até 7 dias.</div>
+    </div>
+  </div>
+
+  <div class="sc" id="s9" style="text-align:center;padding-top:26px">
+    <div class="ldr"></div>
+    <h2 style="font-size:15px">Confirmando seu Pix</h2>
+    <p class="sub" style="font-size:11px">Não feche esta tela. Isso leva menos de 1 minuto.</p>
+    <div style="text-align:left;max-width:250px;margin:14px auto 0">
+      <div class="ck" id="c1"><div class="ckv"></div>Localizando o pagamento</div>
+      <div class="ck" id="c2"><div class="ckv"></div>Validando valor e titularidade</div>
+      <div class="ck" id="c3"><div class="ckv"></div>Criando seu Android virtual</div>
+      <div class="ck" id="c4"><div class="ckv"></div>Liberando o acesso na nuvem</div>
+    </div>
+  </div>
+
+  <div class="sc" id="s5" style="text-align:center;padding-top:22px">
+    <div class="bigck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"></path></svg></div>
+    <h2 style="font-size:17px">Acesso liberado</h2>
+    <p class="sub" style="font-size:11.5px">O plano <b id="sPlano">Semanal</b> está ativo no login <b id="sNome">-</b>. Sua página de login já está pronta.</p>
+
+    <div class="box" style="text-align:left">
+      <b>Guarde seus dados de acesso</b>
+      Anote o login <span id="sUser" style="color:#fff">-</span> e a senha. Sem eles você não entra na página segura, e a senha só pode ser alterada se você lembrar o login.
+    </div>
+
+    <div class="box" style="text-align:left;border-color:rgba(37,244,238,.3);background:rgba(37,244,238,.06)">
+      <b style="color:#b6fbf8">Próximos passos</b>
+      1. Entre com sua conta Google ou com o login e senha que você criou.<br>
+      2. Adicione um aparelho disponível.<br>
+      3. Copie o link no seu app principal.<br>
+      4. Abra o Chrome no celular virtual, cole o link e baixe o app por ele.
+    </div>
+
+    <button class="btn" id="goLogin">Fazer login no Android virtual</button>
+    <div style="height:8px"></div>
+    <button class="btn gh" id="goHelp">Como usar em 3 passos</button>
+    <div class="box" style="text-align:left;margin-top:12px;border-color:rgba(37,244,238,.3);background:rgba(37,244,238,.06)" id="helpBox">
+      <b style="color:#b6fbf8">Indique e ganhe 15 dias</b>
+      Seu código: <b style="color:#fff;font-family:ui-monospace,Menlo,monospace">LOOP-<span id="cod">8421</span></b><br>
+      <span style="font-size:9.5px">Cada amigo que assinar com seu código te dá 15 dias grátis.</span>
+    </div>
+    <div class="ln" style="text-align:left"><span>Protocolo</span><b id="sProto">-</b></div>
+    <div class="ft" style="text-align:left">Loopfy Tecnologia LTDA · CNPJ 51.884.207/0001-43<br>suporte@loopfy.com.br · Av. Paulista, 1374 — São Paulo/SP<br>Pagamentos processados por BRASIL PAY COMMERCE LTDA</div>
+  </div>
+
+  <div class="dock on" id="dock">
+    <button class="btn" id="dockBtn">Ver planos a partir de R$ 14,99</button>
+    <div class="sub2" id="dockSub">TikTok Semanal · R$ 14,99 · cancele quando quiser</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var currentStep = 0;
+  var selectedPlanName = "TikTok Semanal · 20x/dia";
+  var selectedPlanPrice = "R$ 14,99";
+  var timerInterval = null;
+  var historyStack = [0];
+  var orderId = "";
+  var pixInput = document.getElementById('pix');
+  var PIX_KEY = pixInput ? pixInput.value : "";
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function genOrder() {
+    return 'LP-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 89999);
+  }
+
+  var appDescs = {
+    "TikTok": "TikTok: use seus links até 145 vezes ao dia no Android virtual sem ser detectado.",
+    "Temu": "Temu: links de indicação rodando em alto volume, suportando até 500 vezes ao dia.",
+    "Kwai": "Kwai: tarefas de convite e moedas com até 500 usos diários 100% na nuvem.",
+    "Reels": "Reels: ideal para distribuição em massa de links no Instagram.",
+    "Shorts": "Shorts: repetidor seguro para tarefas do YouTube Shorts.",
+    "Facebook": "Facebook: burlador configurado para links de grupos e campanhas.",
+    "Pinterest": "Pinterest: tráfego direto para pins e links de afiliado.",
+    "Likee": "Likee: compatível com todas as tarefas de convite ativas.",
+    "X": "X (Twitter): cliques em links e interações via Android virtual.",
+    "Threads": "Threads: engajamento automático e tarefas ativas.",
+    "Snap": "Snapchat: envio de links sem bloqueio por dispositivo.",
+    "Triller": "Triller: executa tarefas e convites de forma isolada.",
+    "Status": "Status WhatsApp: automação e cliques sem salvar contatos.",
+    "Reddit": "Reddit: compartilhamento seguro sem rastreio de IP.",
+    "CapCut": "CapCut: modelos e links de indicação liberados."
+  };
+
+  function toast(text) {
+    var box = $('toasts');
+    if (!box) return;
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.innerHTML = '<span class="tk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1fbf6b" stroke-width="3.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"></path></svg></span><span></span>';
+    el.lastChild.textContent = text;
+    box.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('on'); });
+    setTimeout(function () {
+      el.classList.remove('on');
+      setTimeout(function () { el.remove(); }, 400);
+    }, 4200);
+    while (box.children.length > 2) box.firstChild.remove();
+  }
+
+  var fakeNames = ['Juliana M.', 'Rafael L.', 'Bruno S.', 'Camila R.', 'Diego F.', 'Larissa P.', 'Marcos V.', 'Bianca T.', 'Thiago A.', 'Renata C.', 'Felipe G.', 'Aline S.'];
+  var fakeCity = ['São Paulo/SP', 'Belo Horizonte/MG', 'Curitiba/PR', 'Recife/PE', 'Fortaleza/CE', 'Goiânia/GO', 'Porto Alegre/RS', 'Salvador/BA', 'Manaus/AM', 'Campinas/SP'];
+  function pushPurchaseToast() {
+    var n = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+    var c = fakeCity[Math.floor(Math.random() * fakeCity.length)];
+    var plans = ['Semanal · 20x/dia', 'Start · 45x/dia', 'Semanal · 70x/dia', 'Turbo · 75x/dia'];
+    var p = plans[Math.floor(Math.random() * plans.length)];
+    toast(n + ' de ' + c + ' acabou de comprar · ' + p);
+  }
+  setTimeout(pushPurchaseToast, 5000);
+  setInterval(pushPurchaseToast, 17000);
+
+  function bumpCounters() {
+    var onl = $('onl'), m1 = $('m1');
+    if (onl) {
+      var v = parseInt(onl.textContent.replace(/\D/g, ''), 10) || 1329;
+      v += Math.floor(Math.random() * 3) + 1;
+      onl.textContent = v.toLocaleString('pt-BR');
+    }
+    if (m1) {
+      var w = parseInt(m1.textContent.replace(/\D/g, ''), 10) || 284963;
+      w += Math.floor(Math.random() * 4) + 1;
+      m1.textContent = w.toLocaleString('pt-BR');
+    }
+  }
+  setInterval(bumpCounters, 4000);
+
+  function buildFakeQR() {
+    var qr = $('qr');
+    if (!qr) return;
+    qr.innerHTML = '';
+    qr.style.display = 'grid';
+    var n = 25;
+    function finder(x, y, ox, oy) {
+      var d = Math.max(Math.abs(x - ox - 3), Math.abs(y - oy - 3));
+      return d === 3 || d <= 1 ? 1 : 0;
+    }
+    function inBox(x, y, ox, oy) {
+      return x >= ox && x < ox + 7 && y >= oy && y < oy + 7;
+    }
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        var cell = document.createElement('i');
+        var black;
+        if (inBox(x, y, 0, 0)) black = finder(x, y, 0, 0);
+        else if (inBox(x, y, n - 7, 0)) black = finder(x, y, n - 7, 0);
+        else if (inBox(x, y, 0, n - 7)) black = finder(x, y, 0, n - 7);
+        else black = Math.random() > 0.5 ? 1 : 0;
+        if (black) cell.className = 'b';
+        qr.appendChild(cell);
+      }
+    }
+  }
+
+  function renderQR() {
+    var qr = $('qr');
+    if (!qr) return;
+    if (window.QRCode) {
+      qr.innerHTML = '';
+      qr.style.display = 'block';
+      try {
+        new QRCode(qr, { text: PIX_KEY, width: 114, height: 114, correctLevel: QRCode.CorrectLevel.M });
+        var c = qr.querySelector('canvas');
+        if (c) { c.style.width = '100%'; c.style.height = '100%'; }
+      } catch (e) {
+        buildFakeQR();
+      }
+    } else {
+      buildFakeQR();
+    }
+  }
+
+  function updateHeader() {
+    var bk = $('bk');
+    var path = $('path');
+    if (currentStep === 0) {
+      if (bk) bk.style.display = 'none';
+      if (path) path.textContent = 'planos';
+    } else {
+      if (bk) bk.style.display = currentStep === 4 || currentStep === 5 || currentStep === 9 ? 'none' : 'grid';
+      if (path) path.textContent = 'checkout';
+    }
+  }
+
+  function showStep(s) {
+    document.querySelectorAll('.sc').forEach(function (el) { el.classList.remove('on'); });
+    var target = $('s' + s);
+    if (target) target.classList.add('on');
+    currentStep = s;
+    updateHeader();
+    updateDock();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function navigateTo(s) {
+    historyStack.push(s);
+    showStep(s);
+  }
+
+  var bkBtn = $('bk');
+  if (bkBtn) {
+    bkBtn.addEventListener('click', function () {
+      if (historyStack.length > 1) {
+        historyStack.pop();
+        showStep(historyStack[historyStack.length - 1]);
+      } else {
+        showStep(0);
+      }
+    });
+  }
+
+  function updateDock() {
+    var dock = $('dock');
+    var dockBtn = $('dockBtn');
+    var dockSub = $('dockSub');
+    if (!dock) return;
+
+    if (currentStep === 4 || currentStep === 9 || currentStep === 5) {
+      dock.classList.remove('on');
+      return;
+    }
+    dock.classList.add('on');
+
+    if (currentStep === 0) {
+      dockBtn.textContent = "Ver planos a partir de R$ 14,99";
+      dockSub.textContent = "Super promoção só hoje · acesso imediato";
+    } else if (currentStep === 1 || currentStep === 6 || currentStep === 7) {
+      dockBtn.textContent = "Continuar com " + selectedPlanPrice;
+      dockSub.textContent = selectedPlanName + " · cancele quando quiser";
+    } else if (currentStep === 2) {
+      dockBtn.textContent = "Ir para confirmação";
+      dockSub.textContent = selectedPlanName + " · " + selectedPlanPrice;
+    } else if (currentStep === 3) {
+      dockBtn.textContent = "Gerar Pix de " + selectedPlanPrice;
+      dockSub.textContent = "Acesso liberado imediatamente após o Pix";
+    } else if (currentStep === 8) {
+      dockBtn.textContent = "Já fiz o pagamento";
+      dockSub.textContent = "Aguardando confirmação do Pix";
+    }
+  }
+
+  function selectPlan(card) {
+    var container = card.closest('.sc') || document;
+    container.querySelectorAll('.pcard').forEach(function (c) { c.classList.remove('sel'); });
+    card.classList.add('sel');
+    selectedPlanName = card.getAttribute('data-p') || selectedPlanName;
+    selectedPlanPrice = card.getAttribute('data-t') || selectedPlanPrice;
+    updateDock();
+  }
+
+  document.querySelectorAll('.pcard').forEach(function (card) {
+    card.addEventListener('click', function () { selectPlan(card); });
+  });
+
+  var s0Btn = $('s0Btn');
+  if (s0Btn) s0Btn.addEventListener('click', function () { navigateTo(1); });
+
+  var appGo = $('appGo');
+  if (appGo) appGo.addEventListener('click', function () { navigateTo(1); });
+
+  document.querySelectorAll('.ap').forEach(function (el) {
+    el.addEventListener('click', function () {
+      document.querySelectorAll('.ap').forEach(function (a) { a.classList.remove('on'); });
+      el.classList.add('on');
+      var app = el.getAttribute('data-app');
+      if (app === "Temu") {
+        navigateTo(6);
+      } else if (app === "Kwai") {
+        navigateTo(7);
+      } else {
+        var box = $('appDesc');
+        var txt = $('appTxt');
+        if (box && txt) {
+          txt.textContent = appDescs[app] || (app + ": compatível com burlamento em nuvem.");
+          box.classList.add('on');
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll('.q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ans = btn.nextElementSibling;
+      if (ans) ans.classList.toggle('on');
+    });
+  });
+
+  var eye = $('olho');
+  var passIn = $('f_senha');
+  if (eye && passIn) {
+    eye.addEventListener('click', function () {
+      if (passIn.type === 'password') {
+        passIn.type = 'text';
+        eye.textContent = 'ocultar';
+      } else {
+        passIn.type = 'password';
+        eye.textContent = 'ver';
+      }
+    });
+  }
+
+  ['f_user', 'f_senha'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', function () { el.classList.remove('bad'); });
+  });
+
+  function startTimer(seconds) {
+    if (timerInterval) clearInterval(timerInterval);
+    var remaining = seconds;
+    var el = $('tm2');
+    var exp = $('expired');
+    if (exp) exp.classList.remove('on');
+    function render() {
+      if (el) el.textContent = pad(Math.floor(remaining / 60)) + ':' + pad(remaining % 60);
+    }
+    render();
+    timerInterval = setInterval(function () {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        if (el) el.textContent = 'expirado';
+        if (exp) exp.classList.add('on');
+        return;
+      }
+      render();
+    }, 1000);
+  }
+
+  function copiarPix() {
+    if (!pixInput) return;
+    var cpMsg = $('cp');
+    function say(t) {
+      if (!cpMsg) return;
+      cpMsg.textContent = t;
+      setTimeout(function () { cpMsg.textContent = ''; }, 3200);
+    }
+    var copiado = false;
+    try {
+      pixInput.focus();
+      pixInput.select();
+      pixInput.setSelectionRange(0, pixInput.value.length);
+      copiado = document.execCommand('copy');
+    } catch (e) {
+      copiado = false;
+    }
+    if (copiado) {
+      say('Chave Pix copiada com sucesso!');
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pixInput.value).then(function () {
+        say('Chave Pix copiada com sucesso!');
+      }).catch(function () {
+        say('Selecione a chave e copie manualmente.');
+      });
+      return;
+    }
+    var tmp = document.createElement('textarea');
+    tmp.value = pixInput.value;
+    tmp.style.position = 'fixed';
+    tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.select();
+    try { copiado = document.execCommand('copy'); } catch (e) { copiado = false; }
+    document.body.removeChild(tmp);
+    say(copiado ? 'Chave Pix copiada com sucesso!' : 'Selecione a chave e copie manualmente.');
+  }
+
+  var btnCopy = $('btnCopy');
+  if (btnCopy) btnCopy.addEventListener('click', copiarPix);
+
+  function fillOrderSummary() {
+    var uVal = $('f_user') ? $('f_user').value.trim() : '-';
+    if ($('ordId')) $('ordId').textContent = orderId;
+    if ($('ordId2')) $('ordId2').textContent = orderId;
+    if ($('pNome')) $('pNome').textContent = selectedPlanName;
+    if ($('pNome2')) $('pNome2').textContent = selectedPlanName;
+    if ($('pUser')) $('pUser').textContent = uVal;
+    if ($('pUser2')) $('pUser2').textContent = uVal;
+    if ($('pTot')) $('pTot').textContent = selectedPlanPrice;
+    if ($('pTot2')) $('pTot2').textContent = selectedPlanPrice;
+    return uVal;
+  }
+
+  var regen = $('regen');
+  if (regen) {
+    regen.addEventListener('click', function () {
+      orderId = genOrder();
+      fillOrderSummary();
+      renderQR();
+      startTimer(900);
+      var cpMsg = $('cp');
+      if (cpMsg) cpMsg.textContent = 'Novo Pix gerado com sucesso.';
+      setTimeout(function () { if (cpMsg) cpMsg.textContent = ''; }, 3000);
+    });
+  }
+
+  var goLogin = $('goLogin');
+  if (goLogin) {
+    goLogin.addEventListener('click', function () {
+      toast('Abrindo ambiente seguro do Android virtual...');
+    });
+  }
+  var goHelp = $('goHelp');
+  if (goHelp) {
+    goHelp.addEventListener('click', function () {
+      var box = $('helpBox');
+      if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  var dockBtn = $('dockBtn');
+  if (dockBtn) {
+    dockBtn.addEventListener('click', function () {
+      if (currentStep === 0) {
+        navigateTo(1);
+      } else if (currentStep === 1 || currentStep === 6 || currentStep === 7) {
+        navigateTo(2);
+      } else if (currentStep === 2) {
+        var u = $('f_user');
+        var p = $('f_senha');
+        var valid = true;
+        if (!u || !u.value.trim()) { if (u) u.classList.add('bad'); valid = false; }
+        if (!p || !p.value.trim()) { if (p) p.classList.add('bad'); valid = false; }
+        if (!valid) {
+          toast('Preencha login e senha para continuar.');
+          return;
+        }
+        orderId = genOrder();
+        fillOrderSummary();
+        navigateTo(3);
+      } else if (currentStep === 3) {
+        navigateTo(4);
+        var bar = $('loadBar');
+        var w = 0;
+        var intv = setInterval(function () {
+          w += 10;
+          if (bar) bar.style.width = w + '%';
+          if (w >= 100) {
+            clearInterval(intv);
+            fillOrderSummary();
+            renderQR();
+            navigateTo(8);
+            startTimer(900);
+            toast('Pix gerado · pedido ' + orderId);
+          }
+        }, 150);
+      } else if (currentStep === 8) {
+        var naoid = $('naoid');
+        if (naoid) {
+          naoid.classList.remove('on');
+          void naoid.offsetWidth;
+          naoid.classList.add('on');
+          naoid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        dockBtn.textContent = 'Verificando pagamento...';
+        setTimeout(function () { updateDock(); }, 2200);
+      }
+    });
+  }
+
+  showStep(0);
+  renderQR();
+});
+</script>
+</body>
+</html>
